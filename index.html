@@ -283,10 +283,10 @@
       </div>
       <div class="pane" id="pane-talk" role="tabpanel">
         <h3>Quality service &amp; professional support</h3>
-        <p>Call us on +880 1711-292243 or write to info@raisicorporation.com — we are happy to discuss how we can help your business.</p>
+        <p>Call us on +880 1711-292243 or write to info@raisicorporation.com<br>raisicorporation@gmail.com — we are happy to discuss how we can help your business.</p>
         <div class="row">
           <a class="btn btn-navy" href="tel:+8801711292243">Call now</a>
-          <a class="btn btn-ghost" href="mailto:info@raisicorporation.com">Send an email</a>
+          <a class="btn btn-ghost" href="mailto:raisicorporation@gmail.com">Send an email</a>
         </div>
       </div>
     </div>
@@ -460,7 +460,7 @@
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div>
             <div>
               <h3>Email</h3>
-              <a class="big" href="mailto:info@raisicorporation.com">info@raisicorporation.com</a>
+              <a class="big" href="mailto:raisicorporation@gmail.com">info@raisicorporation.com<br>raisicorporation@gmail.com</a>
             </div>
           </div>
         </div>
@@ -481,9 +481,9 @@
         </div>
       </div>
 
-      <form class="enquiry" id="enquiryForm">
+      <form class="enquiry" id="enquiryForm" action="https://formsubmit.co/raisicorporation@gmail.com" method="POST"><input type="hidden" name="_subject" value="New enquiry from Raisi Corporation website"><input type="hidden" name="_captcha" value="true"><input type="hidden" name="_template" value="table">
         <h3>Send an enquiry</h3>
-        <p>Fill this in and it will open in your email app, addressed to our team.</p>
+        <p>Fill this in and send — it will reach our team directly by email.</p>
         <label for="f-name">Your name</label>
         <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Your full name" />
         <label for="f-company">Company (optional)</label>
@@ -498,7 +498,7 @@
         </datalist>
         <label for="f-message">Message</label>
         <textarea id="f-message" name="message" required placeholder="Tell us briefly what you need…"></textarea>
-        <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center">Prepare email →</button>
+        <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center">Send enquiry →</button>
         <p class="note">Prefer to talk? Call <a href="tel:+8801711292243">+880 1711-292243</a>.</p>
       </form>
     </div>
@@ -531,7 +531,7 @@
         <ul>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=House+717+Road+10+Avenue+3+Mirpur+DOHS+Dhaka+1216" target="_blank" rel="noopener">House 717, Road 10, Avenue 3, Mirpur DOHS, Dhaka 1216</a></li>
           <li><a href="tel:+8801711292243">+880 1711-292243</a></li>
-          <li><a href="mailto:info@raisicorporation.com">info@raisicorporation.com</a></li>
+          <li><a href="mailto:raisicorporation@gmail.com">info@raisicorporation.com<br>raisicorporation@gmail.com</a></li>
           <li><a href="https://www.facebook.com/fbraisicorporation" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://www.instagram.com/raisicorporation" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://www.linkedin.com/in/raisi-corporation" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -577,17 +577,7 @@
   });
 
   // Enquiry form -> opens the visitor's email app addressed to the company
-  document.getElementById('enquiryForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = document.getElementById('f-name').value.trim();
-    var company = document.getElementById('f-company').value.trim();
-    var service = document.getElementById('f-service').value.trim() || 'General enquiry';
-    var message = document.getElementById('f-message').value.trim();
-    var subject = 'Enquiry: ' + service + ' — ' + name;
-    var body = message + '\n\n—\n' + name + (company ? '\n' + company : '');
-    window.location.href = 'mailto:info@raisicorporation.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
+  
 
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>

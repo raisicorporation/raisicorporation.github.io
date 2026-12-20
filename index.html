@@ -201,6 +201,12 @@
     html{scroll-behavior:auto}
     .card{transition:none}
   }
+
+  /* Animated dotted world map + scroll reveal (added 20 Dec 2026) */
+  .hero .bg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .reveal{opacity:0;translate:0 36px;transition:opacity .85s cubic-bezier(.22,.61,.21,1),translate .85s cubic-bezier(.22,.61,.21,1)}
+  .reveal.in{opacity:1;translate:0 0}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;translate:none;transition:none}}
 </style>
 <link rel="icon" type="image/png" href="logo.png"></head>
 <body>
@@ -235,7 +241,7 @@
 
 <!-- ================= HERO ================= -->
 <div class="hero" id="top">
-  <div class="bg"><img src="hero-world.jpg" alt="Aerial view of a busy container port with cranes and stacked shipping containers" /></div>
+  <div class="bg"><img src="hero-world.jpg" alt="Aerial view of a busy container port with cranes and stacked shipping containers" /><canvas id="tradeCanvas" aria-hidden="true"></canvas></div>
   <div class="inner">
     <p class="kicker">Raisi Corporation · Dhaka, Bangladesh</p>
     <h1>Building <strong>Trust</strong>.<br>Creating <strong>Value</strong>.</h1>
@@ -585,6 +591,75 @@
   
 
   document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* scroll reveal */
+  var targets=document.querySelectorAll('.panel,.section .wrap>*,.svc-card,.card,.why-card,footer .wrap');
+  if(reduce||!('IntersectionObserver' in window)){targets.forEach(function(el){el.classList.add('in')});}
+  else{
+    targets.forEach(function(el){el.classList.add('reveal');
+      var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
+      el.style.transitionDelay=((sibs%4)*90)+'ms';});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},
+      {threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(el){io.observe(el);});
+  }
+  /* animated dotted world map with trade routes */
+  var cv=document.getElementById('tradeCanvas'); if(!cv) return;
+  var ctx=cv.getContext('2d'),W=0,H=0,dots=[];
+  // rough continent polygons in lon/lat
+  var land=[
+   [[-168,66],[-140,70],[-125,72],[-110,68],[-95,69],[-85,66],[-80,62],[-78,58],[-65,50],[-70,44],[-74,39],[-76,35],[-81,31],[-81,26],[-84,30],[-89,29],[-94,29],[-97,26],[-97,22],[-94,18],[-90,21],[-87,21],[-88,16],[-83,9],[-79,9],[-83,15],[-90,14],[-95,16],[-102,20],[-105,23],[-110,24],[-114,29],[-117,33],[-122,37],[-124,46],[-130,54],[-145,60],[-160,58]],
+   [[-79,9],[-72,12],[-64,10],[-52,5],[-44,-3],[-35,-8],[-39,-15],[-40,-22],[-48,-26],[-52,-33],[-58,-39],[-65,-41],[-65,-45],[-67,-50],[-69,-54],[-71,-54],[-74,-50],[-73,-44],[-73,-37],[-71,-30],[-70,-20],[-70,-15],[-75,-15],[-79,-8],[-80,-4],[-77,4]],
+   [[-17,15],[-10,31],[0,36],[10,37],[20,32],[30,31],[35,28],[40,20],[43,12],[48,11],[51,12],[48,5],[42,-2],[40,-10],[36,-20],[33,-26],[28,-33],[20,-35],[17,-32],[14,-22],[13,-12],[9,-1],[9,4],[4,6],[-7,4],[-13,8]],
+   [[-9,43],[-2,49],[0,51],[5,53],[8,55],[10,57],[18,56],[21,60],[25,66],[30,70],[45,68],[60,69],[75,72],[90,75],[105,77],[120,73],[140,72],[160,70],[178,66],[170,60],[158,52],[142,50],[140,40],[135,35],[129,33],[122,31],[120,25],[110,20],[108,12],[104,8],[100,6],[98,10],[94,17],[91,22],[88,22],[85,19],[80,15],[77,8],[72,20],[66,25],[57,27],[52,29],[48,30],[44,29],[42,37],[36,36],[30,36],[27,37],[23,36],[19,42],[12,44],[7,44],[3,43],[-2,37],[-9,37]],
+   [[113,-22],[114,-28],[115,-34],[118,-35],[124,-33],[130,-32],[135,-35],[138,-36],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[151,-24],[149,-20],[146,-19],[143,-15],[142,-11],[136,-12],[132,-11],[126,-14],[122,-17],[118,-20]],
+   [[129,32],[133,34],[137,35],[140,36],[141,40],[142,44],[140,45],[138,38],[135,34],[131,33]],
+   [[167,-45],[172,-41],[174,-37],[176,-38],[174,-41],[169,-46]]
+  ];
+  function inside(x,y,poly){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+    var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+  function build(){dots=[];var step=Math.max(9,W/130);
+    for(var px=step/2;px<W;px+=step)for(var py=step/2;py<H;py+=step){
+      var lon=px/W*360-180,lat=72-(py/H)*135;
+      for(var k=0;k<land.length;k++)if(inside(lon,lat,land[k])){dots.push([px,py]);break;}}}
+  function resize(){var r=cv.parentElement.getBoundingClientRect();
+    var d=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);build();}
+  var hubs=[[90.4,23.8],[55.3,25.2],[103.8,1.35],[121.5,31.2],[139.7,35.7],[4.9,52.4],[-0.1,51.5],[-74,40.7],[-118.2,34],[28,-26.2],[151.2,-33.9],[72.9,19.1]];
+  function xy(h){return [(h[0]+180)/360*W,(72-h[1])/135*H];}
+  var routes=[[0,1],[0,2],[0,3],[0,11],[1,6],[6,7],[7,8],[2,4],[3,8],[1,9],[2,10],[6,0]];
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='rgba(159,211,228,.55)';
+    dots.forEach(function(d){ctx.beginPath();ctx.arc(d[0],d[1],1.35,0,7);ctx.fill();});
+    routes.forEach(function(r,i){
+      var a=xy(hubs[r[0]]),b=xy(hubs[r[1]]);
+      var mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-Math.abs(b[0]-a[0])*.22-18;
+      ctx.strokeStyle='rgba(42,157,184,.65)';ctx.lineWidth=1.4;ctx.setLineDash([5,7]);
+      ctx.lineDashOffset=reduce?0:-(t/28+i*9);
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo(mx,my,b[0],b[1]);ctx.stroke();
+      ctx.setLineDash([]);
+      if(!reduce){var u=((t/2600)+i*.137)%1,v=1-u;
+        var x=v*v*a[0]+2*v*u*mx+u*u*b[0],y=v*v*a[1]+2*v*u*my+u*u*b[1];
+        ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();}
+    });
+    hubs.forEach(function(h,i){var p=xy(h);
+      var rad=reduce?3:3+1.6*Math.sin(t/420+i);
+      ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(p[0],p[1],2.4,0,7);ctx.fill();
+      ctx.strokeStyle='rgba(159,211,228,.8)';ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.arc(p[0],p[1],rad+3,0,7);ctx.stroke();});
+    if(!reduce&&document.visibilityState==='visible')requestAnimationFrame(draw);
+  }
+  resize();window.addEventListener('resize',function(){resize();if(reduce)draw(0);});
+  document.addEventListener('visibilitychange',function(){if(!reduce&&document.visibilityState==='visible')requestAnimationFrame(draw);});
+  requestAnimationFrame(draw);
+})();
 </script>
 </body>
 </html>

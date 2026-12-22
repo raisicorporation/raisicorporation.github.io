@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://raisicorporation.github.io/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://raisicorporation.github.io/logo.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/hero-world.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/elias-habib.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/import-export.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/it-department.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/ecommerce.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/tour-travels.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/consultancy.png</image:loc></image:image>
+  </url>
+</urlset>

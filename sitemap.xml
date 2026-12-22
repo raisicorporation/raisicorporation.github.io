@@ -6,12 +6,12 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://raisicorporation.github.io/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://raisicorporation.github.io/hero-world.png</image:loc></image:image>
-    <image:image><image:loc>https://raisicorporation.github.io/elias-habib.png</image:loc></image:image>
-    <image:image><image:loc>https://raisicorporation.github.io/import-export.png</image:loc></image:image>
-    <image:image><image:loc>https://raisicorporation.github.io/it-department.png</image:loc></image:image>
-    <image:image><image:loc>https://raisicorporation.github.io/ecommerce.png</image:loc></image:image>
-    <image:image><image:loc>https://raisicorporation.github.io/tour-travels.png</image:loc></image:image>
-    <image:image><image:loc>https://raisicorporation.github.io/consultancy.png</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/hero-world.jpg</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/elias-habib.jpg</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/import-export.jpg</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/it-department.jpg</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/ecommerce.jpg</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/tour-travels.jpg</image:loc></image:image>
+    <image:image><image:loc>https://raisicorporation.github.io/consultancy.jpg</image:loc></image:image>
   </url>
 </urlset>
